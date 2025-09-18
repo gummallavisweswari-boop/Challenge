@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      width: 200px;
+      height: 100vh;
+      background: #34495e;
+      color: white;
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding-top: 60px;
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+    }
+    nav ul li {
+      padding: 15px;
+      cursor: pointer;
+    }
+    nav ul li:hover {
+      background: #1abc9c;
+    }
+    main {
+      margin-left: 200px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 10px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    button {
+      background: #1abc9c;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #16a085;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Dashboard</h1>
+  </header>
+
+  <nav>
+    <ul>
+      <li onclick="showContent('overview')">Overview</li>
+      <li onclick="showContent('reports')">Reports</li>
+      <li onclick="showContent('settings')">Settings</li>
+    </ul>
+  </nav>
+
+  <main>
+    <div id="content">
+      <div class="card">
+        <h2>Welcome</h2>
+        <p>This is your interactive dashboard.</p>
+        <button onclick="alert('Hello from Dashboard!')">Click Me</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function showContent(section) {
+      const content = document.getElementById("content");
+      if (section === "overview") {
+        content.innerHTML = '<div class="card"><h2>Overview</h2><p>This is the overview section.</p></div>';
+      } else if (section === "reports") {
+        content.innerHTML = '<div class="card"><h2>Reports</h2><p>This is the reports section.</p></div>';
+      } else if (section === "settings") {
+        content.innerHTML = '<div class="card"><h2>Settings</h2><p>This is the settings section.</p></div>';
+      }
+    }
+  </script>
+</body>
+</html>
